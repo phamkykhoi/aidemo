@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Object Detection for Warehouse - Case Studies</title>
     <style>
+      html {
+        font-size: 17px;
+      }
+
       :root {
         --bg: #0b1020;
         --card: #131a31;
@@ -26,6 +30,8 @@
         font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
         background: radial-gradient(circle at top right, #1a2a57 0, var(--bg) 35%);
         color: var(--text);
+        font-size: 1.05rem;
+        line-height: 1.6;
       }
 
       .container {
@@ -35,6 +41,51 @@
 
       .hero {
         padding: 64px 0 28px;
+      }
+
+      .hero-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 12px;
+      }
+
+      .brand-link {
+        display: inline-block;
+      }
+
+      .brand-logo {
+        display: block;
+        width: clamp(110px, 14vw, 170px);
+        height: auto;
+      }
+
+      .lang-switcher {
+        display: flex;
+        gap: 8px;
+      }
+
+      .lang-btn {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 8px 12px;
+        line-height: 1;
+        transition: 0.2s ease;
+      }
+
+      .lang-btn:hover {
+        border-color: var(--brand);
+      }
+
+      .lang-btn.active {
+        border-color: var(--brand);
+        background: linear-gradient(90deg, rgba(110, 168, 255, 0.2), rgba(124, 247, 197, 0.2));
       }
 
       .hero h1 {
@@ -61,13 +112,43 @@
         background: linear-gradient(145deg, var(--card), var(--card-2));
         border: 1px solid var(--border);
         border-radius: 12px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
         padding: 12px 14px;
+      }
+
+      .highlight-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        border: 1px solid rgba(110, 168, 255, 0.42);
+        background: linear-gradient(145deg, rgba(110, 168, 255, 0.2), rgba(124, 247, 197, 0.14));
+        display: grid;
+        place-items: center;
+        color: #8dccff;
+        flex-shrink: 0;
+      }
+
+      .highlight-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .highlight-content {
+        min-width: 0;
       }
 
       .highlight strong {
         display: block;
         font-size: 1rem;
         margin-bottom: 4px;
+        line-height: 1.35;
       }
 
       .highlight span {
@@ -103,6 +184,7 @@
         padding: 10px 16px;
         cursor: pointer;
         font-weight: 600;
+        font-size: 1rem;
         transition: 0.2s ease;
       }
 
@@ -121,12 +203,13 @@
 
       .case-meta h2 {
         margin: 0 0 8px;
-        font-size: 1.3rem;
+        font-size: 1.45rem;
       }
 
       .case-meta p {
         margin: 0;
         color: var(--muted);
+        font-size: 1.02rem;
       }
 
       .video-row {
@@ -185,11 +268,20 @@
       footer {
         text-align: center;
         color: #7f8cbc;
-        font-size: 0.86rem;
+        font-size: 0.94rem;
         padding: 14px 0 24px;
       }
 
       @media (max-width: 900px) {
+        html {
+          font-size: 16px;
+        }
+
+        .hero-top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
         .highlights {
           grid-template-columns: 1fr;
         }
@@ -206,23 +298,55 @@
   </head>
   <body>
     <header class="hero container">
-      <h1>Case Study: Ứng dụng AI vào nhận diện đối tượng trong quản lý kho</h1>
-      <p>
-        Landing page này trình bày trực quan các tình huống thực tế theo mô hình Before/After:
-        video đầu vào từ camera kho và video đầu ra sau khi qua pipeline AI nhận diện đối tượng.
-      </p>
+      <div class="hero-top">
+        <a class="brand-link" href="https://nexgenso.com/" target="_blank">
+          <img class="brand-logo" src="./assets/img/index.png" alt="NexGen logo" />
+        </a>
+        <div class="lang-switcher" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="vi">🇻🇳 VI</button>
+          <button type="button" class="lang-btn" data-lang="ja">🇯🇵 JA</button>
+        </div>
+      </div>
+      <h1 id="heroTitle">Ứng dụng AI vào nhận diện đối tượng trong quản lý kho</h1>
       <div class="highlights">
         <div class="highlight">
-          <strong>Theo dõi đối tượng theo thời gian thực</strong>
-          <span>Tăng khả năng quan sát và phản ứng nhanh trong vận hành kho.</span>
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="2.7"></circle>
+            </svg>
+          </span>
+          <div class="highlight-content">
+            <strong id="feature1Title">Theo dõi theo thời gian thực</strong>
+            <span id="feature1Desc"
+              >Tăng khả năng quan sát và giám sát nhanh nhân viên trong vận hành kho.</span
+            >
+          </div>
         </div>
         <div class="highlight">
-          <strong>Chuẩn hóa chất lượng giám sát</strong>
-          <span>Giảm phụ thuộc vào cảm quan thủ công và tăng tính nhất quán.</span>
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="m5 12 4 4 10-10"></path>
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            </svg>
+          </span>
+          <div class="highlight-content">
+            <strong id="feature2Title">Chuẩn hóa chất lượng giám sát</strong>
+            <span id="feature2Desc">Giảm phụ thuộc vào cảm quan thủ công và tăng tính nhất quán.</span>
+          </div>
         </div>
         <div class="highlight">
-          <strong>Minh họa rõ hiệu quả AI</strong>
-          <span>So sánh trực tiếp input và output cho từng case.</span>
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v18"></path>
+              <path d="m5 10 7-7 7 7"></path>
+              <path d="m19 14-7 7-7-7"></path>
+            </svg>
+          </span>
+          <div class="highlight-content">
+            <strong id="feature3Title">Hiệu quả và trực quan</strong>
+            <span id="feature3Desc">So sánh trực tiếp input và output cho từng case.</span>
+          </div>
         </div>
       </div>
     </header>
@@ -237,13 +361,13 @@
           </div>
           <div class="video-row">
             <article class="video-card">
-              <h3>Before - Video Input</h3>
-              <video id="inputVideo" controls preload="metadata"></video>
+              <h3 id="beforeLabel">Before - Video Input</h3>
+              <video id="inputVideo" controls preload="metadata" muted playsinline></video>
             </article>
             <div class="flow-arrow" aria-hidden="true">→</div>
             <article class="video-card">
-              <h3>After - Video Output (AI Processed)</h3>
-              <video id="outputVideo" controls preload="metadata"></video>
+              <h3 id="afterLabel">After - Video Output (AI Processed)</h3>
+              <video id="outputVideo" controls preload="metadata" muted playsinline></video>
             </article>
           </div>
           <div class="empty" id="videoError"></div>
@@ -251,55 +375,152 @@
       </section>
     </main>
 
-    <footer>
-      Demo landing page - AI Object Detection for Warehouse Management
-    </footer>
+    <footer id="footerText">Demo landing page - AI Object Detection for Warehouse Management</footer>
 
     <script>
       const basePath = "./assets/videos/";
 
+      const i18n = {
+        vi: {
+          pageTitle: "Ứng dụng AI vào nhận diện đối tượng trong quản lý kho",
+          heroTitle: "Ứng dụng AI vào nhận diện đối tượng trong quản lý kho",
+          feature1Title: "Theo dõi theo thời gian thực",
+          feature1Desc: "Tăng khả năng quan sát và giám sát nhanh nhân viên trong vận hành kho.",
+          feature2Title: "Chuẩn hóa chất lượng giám sát",
+          feature2Desc: "Giảm phụ thuộc vào cảm quan thủ công và tăng tính nhất quán.",
+          feature3Title: "Hiệu quả và trực quan",
+          feature3Desc: "So sánh trực tiếp input và output cho từng case.",
+          beforeLabel: "Trước xử lý - Video Input",
+          afterLabel: "Sau xử lý - Video Output (AI)",
+          footerText: "Landing page demo - Ứng dụng AI cho quản lý kho",
+          inputErrorPrefix: "Không load được video input: ",
+          outputErrorPrefix: "Không load được video output: ",
+          errorHint: ". Bạn kiểm tra lại tên file trong mảng `cases` hoặc đường dẫn thư mục `assets/videos`.",
+        },
+        ja: {
+          pageTitle: "倉庫管理における物体認識AIの活用",
+          heroTitle: "倉庫管理における物体認識AIの活用",
+          feature1Title: "リアルタイム監視",
+          feature1Desc: "倉庫運用時の作業者の監視性を高め、迅速な対応を可能にします。",
+          feature2Title: "監視品質の標準化",
+          feature2Desc: "目視依存を減らし、一貫した監視品質を実現します。",
+          feature3Title: "効果を直感的に可視化",
+          feature3Desc: "各ケースで入力映像とAI出力映像を直接比較できます。",
+          beforeLabel: "処理前 - 入力動画",
+          afterLabel: "処理後 - 出力動画（AI）",
+          footerText: "デモランディングページ - 倉庫管理向けAI活用",
+          inputErrorPrefix: "入力動画を読み込めません: ",
+          outputErrorPrefix: "出力動画を読み込めません: ",
+          errorHint: "。`cases` 配列のファイル名、または `assets/videos` のパスを確認してください。",
+        },
+      };
+
       const cases = [
         {
           id: "case-1-1",
-          tab: "Case 1",
-          description:
-            "Đầu vào là video camera giám sát khu vực lưu trữ. Đầu ra thể hiện kết quả AI nhận diện các đối tượng chính để hỗ trợ kiểm soát vận hành.",
+          tab: { vi: "Case 1", ja: "ケース 1" },
+          title: {
+            vi: "Case 1 - Giám sát đội mũ bảo hộ",
+            ja: "ケース1 - 保護ヘルメット着用監視",
+          },
+          description: {
+            vi: "Giám sát và kiểm tra nhân viên vận hành kho có đội mũ bảo hộ theo quy định theo thời gian thực.",
+            ja: "倉庫作業員が規定どおりに保護ヘルメットを着用しているかをリアルタイムで監視・確認します。",
+          },
           input: "input_task_1_1.mp4",
           output: "output_task_1_1.mp4",
         },
         {
           id: "case-1-2",
-          tab: "Case 2",
-          description:
-            "Case này minh họa bối cảnh kho có nhiều đối tượng xuất hiện đồng thời. Video output giúp quan sát rõ vùng và đối tượng được AI xử lý.",
+          tab: { vi: "Case 2", ja: "ケース 2" },
+          title: {
+            vi: "Case 2 - Nhiều đối tượng đồng thời",
+            ja: "ケース2 - 複数対象の同時検出",
+          },
+          description: {
+            vi: "Case này minh họa bối cảnh kho có nhiều đối tượng xuất hiện đồng thời. Video output giúp quan sát rõ vùng và đối tượng được AI xử lý.",
+            ja: "このケースは、倉庫内で複数の対象が同時に出現する状況を示します。出力動画により、AIが処理した領域と対象を明確に確認できます。",
+          },
           input: "input_task_1_2.mp4",
           output: "output_task_1_2.mp4",
         },
         {
           id: "case-1-3",
-          tab: "Case 3",
-          description:
-            "Đây là case mở rộng để đánh giá độ ổn định của mô hình AI trong điều kiện thực tế và biến thiên trong video giám sát.",
+          tab: { vi: "Case 3", ja: "ケース 3" },
+          title: {
+            vi: "Case 3 - Đánh giá độ ổn định mô hình",
+            ja: "ケース3 - モデル安定性の評価",
+          },
+          description: {
+            vi: "Đây là case mở rộng để đánh giá độ ổn định của mô hình AI trong điều kiện thực tế và biến thiên trong video giám sát.",
+            ja: "監視映像の変動を含む実環境において、AIモデルの安定性を評価する拡張ケースです。",
+          },
           input: "input_task_1_3.mp4",
           output: "output_task_1_3.mp4",
         },
         {
           id: "case-3",
-          tab: "Case 4",
-          description:
-            "Kịch bản nâng cao với pipeline xử lý khác biệt để thể hiện khả năng triển khai linh hoạt cho nhiều yêu cầu nghiệp vụ trong kho.",
+          tab: { vi: "Case 4", ja: "ケース 4" },
+          title: {
+            vi: "Case 4 - Kịch bản phân tích nâng cao",
+            ja: "ケース4 - 高度な分析シナリオ",
+          },
+          description: {
+            vi: "Kịch bản nâng cao với pipeline xử lý khác biệt để thể hiện khả năng triển khai linh hoạt cho nhiều yêu cầu nghiệp vụ trong kho.",
+            ja: "異なる処理パイプラインを用いた高度シナリオで、倉庫の多様な業務要件に柔軟に対応できることを示します。",
+          },
           input: "input_task_3.mp4",
           output: "output_task_3.mp4",
         },
       ];
 
+      const heroTitleEl = document.getElementById("heroTitle");
+      const feature1TitleEl = document.getElementById("feature1Title");
+      const feature1DescEl = document.getElementById("feature1Desc");
+      const feature2TitleEl = document.getElementById("feature2Title");
+      const feature2DescEl = document.getElementById("feature2Desc");
+      const feature3TitleEl = document.getElementById("feature3Title");
+      const feature3DescEl = document.getElementById("feature3Desc");
+      const beforeLabelEl = document.getElementById("beforeLabel");
+      const afterLabelEl = document.getElementById("afterLabel");
+      const footerTextEl = document.getElementById("footerText");
       const tabsEl = document.getElementById("tabs");
+      const caseTitleEl = document.getElementById("caseTitle");
       const descEl = document.getElementById("caseDescription");
       const inputVideoEl = document.getElementById("inputVideo");
       const outputVideoEl = document.getElementById("outputVideo");
       const videoErrorEl = document.getElementById("videoError");
+      const langButtons = document.querySelectorAll(".lang-btn");
 
+      inputVideoEl.muted = true;
+      outputVideoEl.muted = true;
+      inputVideoEl.playsInline = true;
+      outputVideoEl.playsInline = true;
+
+      let currentLang = "ja";
       let activeId = cases[0].id;
+      let renderToken = 0;
+
+      function applyLanguageText() {
+        const t = i18n[currentLang];
+        document.documentElement.lang = currentLang === "ja" ? "ja" : "vi";
+        document.title = t.pageTitle;
+
+        heroTitleEl.textContent = t.heroTitle;
+        feature1TitleEl.textContent = t.feature1Title;
+        feature1DescEl.textContent = t.feature1Desc;
+        feature2TitleEl.textContent = t.feature2Title;
+        feature2DescEl.textContent = t.feature2Desc;
+        feature3TitleEl.textContent = t.feature3Title;
+        feature3DescEl.textContent = t.feature3Desc;
+        beforeLabelEl.textContent = t.beforeLabel;
+        afterLabelEl.textContent = t.afterLabel;
+        footerTextEl.textContent = t.footerText;
+
+        langButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.lang === currentLang);
+        });
+      }
 
       function renderTabs() {
         tabsEl.innerHTML = "";
@@ -307,7 +528,7 @@
           const button = document.createElement("button");
           button.className = "tab";
           if (item.id === activeId) button.classList.add("active");
-          button.textContent = item.tab;
+          button.textContent = item.tab[currentLang];
           button.addEventListener("click", () => {
             activeId = item.id;
             renderTabs();
@@ -327,29 +548,51 @@
         });
       }
 
+      async function autoPlayBothVideos() {
+        inputVideoEl.currentTime = 0;
+        outputVideoEl.currentTime = 0;
+
+        await Promise.allSettled([inputVideoEl.play(), outputVideoEl.play()]);
+      }
+
       async function renderCase() {
+        const currentToken = ++renderToken;
+        const t = i18n[currentLang];
         const data = cases.find((item) => item.id === activeId);
         if (!data) return;
 
-        descEl.textContent = data.description;
+        caseTitleEl.textContent = data.title[currentLang];
+        descEl.textContent = data.description[currentLang];
 
         const [inputError, outputError] = await Promise.all([
-          setVideo(inputVideoEl, data.input, "Không load được video input: " + data.input),
-          setVideo(outputVideoEl, data.output, "Không load được video output: " + data.output),
+          setVideo(inputVideoEl, data.input, t.inputErrorPrefix + data.input),
+          setVideo(outputVideoEl, data.output, t.outputErrorPrefix + data.output),
         ]);
+        if (currentToken !== renderToken) return;
 
         const errors = [inputError, outputError].filter(Boolean);
         if (errors.length > 0) {
           videoErrorEl.style.display = "block";
-          videoErrorEl.textContent =
-            errors.join(" | ") +
-            ". Bạn kiểm tra lại tên file trong mảng `cases` hoặc đường dẫn thư mục `assets/videos`.";
+          videoErrorEl.textContent = errors.join(" | ") + t.errorHint;
         } else {
           videoErrorEl.style.display = "none";
           videoErrorEl.textContent = "";
+          await autoPlayBothVideos();
         }
       }
 
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const nextLang = btn.dataset.lang;
+          if (nextLang === currentLang) return;
+          currentLang = nextLang;
+          applyLanguageText();
+          renderTabs();
+          await renderCase();
+        });
+      });
+
+      applyLanguageText();
       renderTabs();
       renderCase();
     </script>
